@@ -137,7 +137,7 @@ class RoborockFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         if code:
             self.user_data = await self._code_login(code)
             if self.username and self.user_data:
-                return self._create_entry(self.username, self.user_data)
+                return await self._create_entry(self.username, self.user_data)
             self._errors["base"] = "no_device"
 
         return self.async_show_form(
@@ -166,7 +166,7 @@ class RoborockFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
         if pwd:
             self.user_data = await self._pass_login(pwd)
             if self.username and self.user_data:
-                return self._create_entry(self.username, self.user_data)
+                return await self._create_entry(self.username, self.user_data)
             self._errors["base"] = "no_device"
 
         return self.async_show_form(
@@ -198,14 +198,16 @@ class RoborockFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
             last_step=False,
         )
 
-    def _create_entry(self, username: str, user_data: UserData) -> FlowResult:
+    async def _create_entry(self, username: str, user_data: UserData) -> FlowResult:
         """Finished config flow and create entry."""
+        # base_url is an async property in newer versions of python-roborock
+        base_url = await self._client.base_url
         return self.async_create_entry(
             title=username,
             data={
                 CONF_ENTRY_USERNAME: username,
                 CONF_USER_DATA: user_data.as_dict(),
-                CONF_BASE_URL: self._client.base_url,
+                CONF_BASE_URL: base_url,
             },
         )
 
