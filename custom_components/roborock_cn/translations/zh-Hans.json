@@ -1,0 +1,165 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "description": "选择认证方式",
+                "menu_options": {
+                    "code": "使用邮箱验证码登录",
+                    "password": "使用密码登录"
+                }
+            },
+            "email": {
+                "description": "输入您的账户信息",
+                "data": {
+                    "username": "邮箱/手机号"
+                }
+            },
+            "code": {
+                "description": "输入发送到您邮箱的验证码",
+                "data": {
+                    "code": "验证码"
+                }
+            },
+            "password": {
+                "description": "输入您的密码",
+                "data": {
+                    "password": "密码"
+                }
+            }
+        },
+        "error": {
+            "no_device": "在您的石头账户中未找到设备",
+            "auth": "登录失败，请检查您的账户信息"
+        },
+        "abort": {
+            "already_configured": "账户已配置",
+            "already_in_progress": "账户正在配置中"
+        }
+    },
+    "options": {
+        "step": {
+            "user": {
+                "description": "选择要配置的平台",
+                "menu_options": {
+                    "vacuum": "扫地机",
+                    "camera": "地图",
+                    "roborock_cn": "石头"
+                }
+            },
+            "camera": {
+                "description": "地图选项",
+                "data": {
+                    "map_transformation:scale": "地图缩放",
+                    "map_transformation:rotate": "地图旋转",
+                    "map_transformation:trim:left": "左边裁剪",
+                    "map_transformation:trim:right": "右边裁剪",
+                    "map_transformation:trim:top": "顶部裁剪",
+                    "map_transformation:trim:bottom": "底部裁剪",
+                    "include_ignored_obstacles": "显示忽略的障碍物",
+                    "include_nogo": "显示禁区"
+                }
+            },
+            "vacuum": {
+                "description": "扫地机选项",
+                "data": {
+                    "include_shared": "包含共享设备"
+                }
+            },
+            "roborock_cn": {
+                "description": "通用设置",
+                "data": {
+                    "cloud_integration": "使用云端集成"
+                }
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "current_error": {
+                "name": "当前错误"
+            },
+            "last_clean_start": {
+                "name": "上次清扫开始时间"
+            },
+            "last_clean_end": {
+                "name": "上次清扫结束时间"
+            },
+            "last_clean_duration": {
+                "name": "上次清扫时长"
+            },
+            "last_clean_area": {
+                "name": "上次清扫面积"
+            },
+            "current_clean_duration": {
+                "name": "当前清扫时长"
+            },
+            "current_clean_area": {
+                "name": "当前清扫面积"
+            },
+            "total_duration": {
+                "name": "总清扫时长"
+            },
+            "total_clean_area": {
+                "name": "总清扫面积"
+            },
+            "total_clean_count": {
+                "name": "总清扫次数"
+            },
+            "main_brush_left": {
+                "name": "主刷剩余寿命"
+            },
+            "side_brush_left": {
+                "name": "边刷剩余寿命"
+            },
+            "filter_left": {
+                "name": "滤网剩余寿命"
+            },
+            "sensor_dirty_left": {
+                "name": "传感器清洁剩余"
+            },
+            "battery": {
+                "name": "电量"
+            }
+        },
+        "binary_sensor": {
+            "mop_attached": {
+                "name": "拖布已安装"
+            },
+            "water_box_attached": {
+                "name": "水箱已安装"
+            },
+            "water_shortage": {
+                "name": "缺水"
+            }
+        },
+        "select": {
+            "mop_mode": {
+                "name": "清扫路线",
+                "state": {
+                    "fast": "快速",
+                    "standard": "标准",
+                    "deep": "深度",
+                    "deep_plus": "深度+",
+                    "custom": "自定义"
+                }
+            },
+            "mop_intensity": {
+                "name": "拖地强度",
+                "state": {
+                    "off": "关闭",
+                    "low": "低",
+                    "medium": "中",
+                    "high": "高"
+                }
+            }
+        },
+        "switch": {
+            "child_lock": {
+                "name": "童锁"
+            },
+            "dnd_switch": {
+                "name": "勿扰模式"
+            }
+        }
+    }
+}

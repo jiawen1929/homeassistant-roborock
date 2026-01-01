@@ -1,0 +1,21 @@
+{
+  "domain": "roborock_cn",
+  "name": "Roborock 中国区版",
+  "codeowners": [
+    "@jiawen1929"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/jiawen1929/homeassistant-roborock",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jiawen1929/homeassistant-roborock/issues",
+  "loggers": [
+    "custom_components.roborock_cn",
+    "roborock"
+  ],
+  "requirements": [
+    "python-roborock==4.2.0",
+    "dacite==1.8.0"
+  ],
+  "version": "1.0.17"
+}
